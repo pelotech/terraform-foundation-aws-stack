@@ -11,6 +11,17 @@
   'pre-commit': {
     enabled: true,
   },
+  // Replaces Dependabot. Flake inputs track branches (nixos-unstable), so the weekly
+  // `nix flake update` lock-maintenance PR is how they move; Renovate can't group it with other updates.
+  nix: {
+    enabled: true,
+    lockFileMaintenance: {
+      enabled: true,
+      schedule: [
+        'before 6am on monday',
+      ],
+    },
+  },
   packageRules: [
     {
       description: 'One PR for all GitHub Actions updates (CI-only, gated by CI itself)',
