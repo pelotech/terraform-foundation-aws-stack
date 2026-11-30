@@ -13,6 +13,20 @@
   },
   packageRules: [
     {
+      description: 'One PR for all GitHub Actions updates (CI-only, gated by CI itself)',
+      matchManagers: [
+        'github-actions',
+      ],
+      groupName: 'github-actions',
+    },
+    {
+      description: 'One PR for all pre-commit/prek hook updates (dev tooling only)',
+      matchManagers: [
+        'pre-commit',
+      ],
+      groupName: 'pre-commit hooks',
+    },
+    {
       description: 'Group terraform-aws-modules IAM updates together',
       matchDatasources: [
         'terraform-module',
