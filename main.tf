@@ -404,6 +404,9 @@ resource "aws_eip" "main" {
   })
 }
 
+# A NAT instance forwards traffic to any address, so its security group needs
+# open egress. On the module call, this also covers consumers that scan the stack.
+#trivy:ignore:AWS-0104
 module "fck_nat" {
   source             = "RaJiska/fck-nat/aws"
   version            = "1.6.1"
