@@ -1,5 +1,27 @@
 # Changelog
 
+## [9.3.2](https://github.com/pelotech/terraform-foundation-aws-stack/compare/v9.3.1...v9.3.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **nat:** mark fck-nat's open egress as accepted for Trivy ([#227](https://github.com/pelotech/terraform-foundation-aws-stack/issues/227)) ([c219857](https://github.com/pelotech/terraform-foundation-aws-stack/commit/c219857d2d4df6163e84a2f9a49f7ac51bc12ca1))
+
+
+### Chores
+
+* **config:** migrate Renovate config ([#218](https://github.com/pelotech/terraform-foundation-aws-stack/issues/218)) ([a9a67a7](https://github.com/pelotech/terraform-foundation-aws-stack/commit/a9a67a794deb184c3832a2e7b52fa436a88cf722))
+* **deps:** bump flake-parts from `024633c` to `ea2630b` ([#217](https://github.com/pelotech/terraform-foundation-aws-stack/issues/217)) ([b4420dc](https://github.com/pelotech/terraform-foundation-aws-stack/commit/b4420dc119dcb7721a45d88a14fc7c9223edb387))
+* **deps:** bump nixpkgs from `31ecbac` to `0bb8272` ([#226](https://github.com/pelotech/terraform-foundation-aws-stack/issues/226)) ([97653d2](https://github.com/pelotech/terraform-foundation-aws-stack/commit/97653d2ecf735adc486a8e1265c9ac0a93029e19))
+* **deps:** update cachix/install-nix-action action to v32 ([#225](https://github.com/pelotech/terraform-foundation-aws-stack/issues/225)) ([8d40342](https://github.com/pelotech/terraform-foundation-aws-stack/commit/8d40342edb23d939b8f1a2e4a49b0b4b4d69618d))
+* **deps:** update github-actions ([#231](https://github.com/pelotech/terraform-foundation-aws-stack/issues/231)) ([a33add8](https://github.com/pelotech/terraform-foundation-aws-stack/commit/a33add8aecc43d3f760caf54d194e5a3dce74cd8))
+* **deps:** update pre-commit hook antonbabenko/pre-commit-terraform to v1.109.5 ([#215](https://github.com/pelotech/terraform-foundation-aws-stack/issues/215)) ([4650329](https://github.com/pelotech/terraform-foundation-aws-stack/commit/46503294ac9dff6c188e52851de1c6d81705368a))
+* **deps:** update pre-commit hook kjanat/actionlint to v1.17.1 ([#213](https://github.com/pelotech/terraform-foundation-aws-stack/issues/213)) ([e1eb4ba](https://github.com/pelotech/terraform-foundation-aws-stack/commit/e1eb4bac58d7b20040d0a27eddebdf32f4d958ea))
+* **deps:** update terraform terraform-aws-modules/iam/aws to v6.11.3 ([#220](https://github.com/pelotech/terraform-foundation-aws-stack/issues/220)) ([79bc22b](https://github.com/pelotech/terraform-foundation-aws-stack/commit/79bc22bc17101eb1558baf66fde1040ebdee04ef))
+* **deps:** update terraform terraform-aws-modules/s3-bucket/aws to v5.18.0 ([#219](https://github.com/pelotech/terraform-foundation-aws-stack/issues/219)) ([1e5b3aa](https://github.com/pelotech/terraform-foundation-aws-stack/commit/1e5b3aa403e083d3fa8ebee4016807a13734243f))
+* **deps:** update terraform terraform-aws-modules/vpc/aws to v6.9.0 ([#221](https://github.com/pelotech/terraform-foundation-aws-stack/issues/221)) ([58b35fb](https://github.com/pelotech/terraform-foundation-aws-stack/commit/58b35fb0b74104256aabb9962cca0b153f2ab844))
+* **renovate:** group GitHub Actions and pre-commit hook updates ([#230](https://github.com/pelotech/terraform-foundation-aws-stack/issues/230)) ([b156ce8](https://github.com/pelotech/terraform-foundation-aws-stack/commit/b156ce856507f352d6295bcdbe165edf2651d3f2))
+
 ## [9.3.1](https://github.com/pelotech/terraform-foundation-aws-stack/compare/v9.3.0...v9.3.1) (2026-11-06)
 
 
