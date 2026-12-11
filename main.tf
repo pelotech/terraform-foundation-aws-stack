@@ -398,7 +398,7 @@ data "aws_ami" "main" {
 }
 
 resource "aws_eip" "main" {
-  count = (var.pelotech_nat.enabled || var.pelotech_nat.create_eip) ? length(module.vpc.azs) : 0
+  count = var.pelotech_nat.eip_allocation_ids == null && (var.pelotech_nat.enabled || var.pelotech_nat.create_eip) ? length(module.vpc.azs) : 0
   tags = merge(var.tags, {
     Name = "nat-${var.name}-${count.index}"
   })
@@ -408,14 +408,18 @@ resource "aws_eip" "main" {
 # open egress. On the module call, this also covers consumers that scan the stack.
 #trivy:ignore:AWS-0104
 module "fck_nat" {
-  source             = "RaJiska/fck-nat/aws"
-  version            = "1.6.1"
-  count              = var.pelotech_nat.enabled ? length(module.vpc.azs) : 0
-  eip_allocation_ids = [aws_eip.main[count.index].allocation_id]
-  name               = "${var.name}-${module.vpc.azs[count.index]}"
-  ami_id             = data.aws_ami.main[0].id
-  vpc_id             = module.vpc.vpc_id
-  subnet_id          = module.vpc.public_subnets[count.index]
+  source  = "RaJiska/fck-nat/aws"
+  version = "1.6.1"
+  count   = var.pelotech_nat.enabled ? length(module.vpc.azs) : 0
+  eip_allocation_ids = [
+    var.pelotech_nat.eip_allocation_ids == null
+    ? aws_eip.main[count.index].allocation_id
+    : var.pelotech_nat.eip_allocation_ids[module.vpc.azs[count.index]]
+  ]
+  name      = "${var.name}-${module.vpc.azs[count.index]}"
+  ami_id    = data.aws_ami.main[0].id
+  vpc_id    = module.vpc.vpc_id
+  subnet_id = module.vpc.public_subnets[count.index]
   # TODO: look to enable agent/spot
   # use_cloudwatch_agent = true
   # use_spot_instances   = true

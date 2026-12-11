@@ -45,6 +45,41 @@ variables {
   pelotech_nat = { enabled = true }
 }
 
+run "preallocated_eips_skip_allocation" {
+  command = plan
+
+  variables {
+    pelotech_nat = {
+      enabled = true
+      eip_allocation_ids = {
+        us-west-2a = "eipalloc-00000000000000001"
+        us-west-2b = "eipalloc-00000000000000002"
+        us-west-2c = "eipalloc-00000000000000003"
+      }
+    }
+  }
+
+  assert {
+    condition     = length(aws_eip.main) == 0 && length(module.fck_nat) == 3
+    error_message = "preallocated IPs must keep one NAT instance per AZ without allocating any IPs"
+  }
+}
+
+run "preallocated_eips_require_all_azs" {
+  command = plan
+
+  variables {
+    pelotech_nat = {
+      enabled = true
+      eip_allocation_ids = {
+        us-west-2a = "eipalloc-00000000000000001"
+      }
+    }
+  }
+
+  expect_failures = [var.pelotech_nat]
+}
+
 run "existing_ssm_param" {
   command = plan
 
@@ -63,6 +98,10 @@ run "existing_ssm_param" {
   assert {
     condition     = length(aws_iam_role_policy.nat_tailscale_ssm) == 3
     error_message = "tailscale must attach one SSM read policy per NAT instance (one per AZ)"
+  }
+  assert {
+    condition     = length(aws_eip.main) == 3
+    error_message = "without preallocated IPs, Foundation must still allocate one IP per AZ"
   }
   assert {
     condition     = length(aws_ssm_parameter.nat_tailscale_auth_key) == 0
