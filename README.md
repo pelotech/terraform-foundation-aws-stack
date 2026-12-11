@@ -287,14 +287,28 @@ network interface, so expect a brief per-AZ NAT egress outage during the roll.
 
 Set `pelotech_nat.eip_allocation_ids` to a map of Elastic IP allocation IDs
 keyed by every availability zone in `vpc.azs`. This requires
-`pelotech_nat.enabled = true` and leaves `create_eip` off. Manage the allocations
-outside the Foundation module so a Foundation teardown does not release them.
+`pelotech_nat.enabled = true` and leaves `create_eip` off. Keep the allocations
+outside the scope of the planned destroy. A root resource in the same state
+survives removing the Foundation module while retaining the root configuration.
+If the whole root will be destroyed, manage the IPs in a separate retained
+state instead.
 
 For an existing Pelotech NAT deployment, move each `module.<stack>.aws_eip.main[i]`
 to its new owning resource in the same change that supplies the map. The old
-index `i` follows the original `vpc.azs` order. Verify the plan moves each
-allocation without destroying or replacing it and keeps each NAT instance's
-allocation ID unchanged before applying.
+index `i` follows the original `vpc.azs` order. For a move within the same
+state, use one `moved` block per allocation, for example:
+
+```hcl
+moved {
+  from = module.foundation.aws_eip.main[0]
+  to   = aws_eip.foundation_nat["us-west-2a"]
+}
+```
+
+For separate states, transfer ownership without releasing the allocations;
+`moved` blocks only work within one state. Before applying, verify that no
+allocation is being destroyed or replaced and that each NAT instance keeps the
+same allocation ID.
 
 ### Migrating from the managed NAT gateway (keeping your EIPs)
 

@@ -300,9 +300,10 @@ variable "pelotech_nat" {
   validation {
     condition = var.pelotech_nat.eip_allocation_ids == null ? true : (
       var.pelotech_nat.enabled && !var.pelotech_nat.create_eip &&
+      length(var.pelotech_nat.eip_allocation_ids) == length(var.vpc.azs) &&
       toset(keys(var.pelotech_nat.eip_allocation_ids)) == toset(var.vpc.azs)
     )
-    error_message = "pelotech_nat.eip_allocation_ids requires enabled = true, create_eip = false, and one entry for each vpc.azs availability zone."
+    error_message = "pelotech_nat.eip_allocation_ids requires enabled = true, create_eip = false, and one entry for each availability zone in a distinct vpc.azs list."
   }
 
   validation {
