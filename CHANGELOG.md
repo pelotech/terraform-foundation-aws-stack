@@ -1,5 +1,21 @@
 # Changelog
 
+## [9.3.3](https://github.com/pelotech/terraform-foundation-aws-stack/compare/v9.3.2...v9.3.3) (2026-12-13)
+
+
+### Chores
+
+* **deps:** lock file maintenance ([#234](https://github.com/pelotech/terraform-foundation-aws-stack/issues/234)) ([5ab356d](https://github.com/pelotech/terraform-foundation-aws-stack/commit/5ab356da8c82143211e1c8bc52f74b50b57a6288))
+* **deps:** update googleapis/release-please-action digest to 668c1de ([#235](https://github.com/pelotech/terraform-foundation-aws-stack/issues/235)) ([d693cb4](https://github.com/pelotech/terraform-foundation-aws-stack/commit/d693cb4bb0f44f6cb09a80d66b82878327afc487))
+* **deps:** update pre-commit hooks ([#232](https://github.com/pelotech/terraform-foundation-aws-stack/issues/232)) ([5083ded](https://github.com/pelotech/terraform-foundation-aws-stack/commit/5083ded3c8aad5194546903cffe91c2cfba78e11))
+* **deps:** update terraform terraform-aws-modules/iam/aws to v6.12.0 ([#233](https://github.com/pelotech/terraform-foundation-aws-stack/issues/233)) ([b95712a](https://github.com/pelotech/terraform-foundation-aws-stack/commit/b95712ab670865d7f7c5828433d1b073010cccb3))
+* **deps:** update terraform-aws-modules/eks ([#187](https://github.com/pelotech/terraform-foundation-aws-stack/issues/187)) ([0b29946](https://github.com/pelotech/terraform-foundation-aws-stack/commit/0b29946dd2953dd656e30f04ec4d030f7cd8fb89))
+
+
+### Docs
+
+* fix tfdocs ([c394c56](https://github.com/pelotech/terraform-foundation-aws-stack/commit/c394c569b4789e955e8c80b9290ddb7dfa34307b))
+
 ## [9.3.2](https://github.com/pelotech/terraform-foundation-aws-stack/compare/v9.3.1...v9.3.2) (2026-11-30)
 
 
