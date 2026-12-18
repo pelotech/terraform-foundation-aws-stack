@@ -398,10 +398,16 @@ data "aws_ami" "main" {
 }
 
 resource "aws_eip" "main" {
-  count = (var.pelotech_nat.enabled || var.pelotech_nat.create_eip) ? length(module.vpc.azs) : 0
+  count = var.pelotech_nat.eip_allocation_ids == null && (var.pelotech_nat.enabled || var.pelotech_nat.create_eip) ? length(module.vpc.azs) : 0
   tags = merge(var.tags, {
     Name = "nat-${var.name}-${count.index}"
   })
+}
+
+locals {
+  nat_eip_allocation_ids = var.pelotech_nat.eip_allocation_ids == null ? aws_eip.main[*].allocation_id : [
+    for az in module.vpc.azs : var.pelotech_nat.eip_allocation_ids[az]
+  ]
 }
 
 # A NAT instance forwards traffic to any address, so its security group needs
@@ -411,7 +417,7 @@ module "fck_nat" {
   source             = "RaJiska/fck-nat/aws"
   version            = "1.6.1"
   count              = var.pelotech_nat.enabled ? length(module.vpc.azs) : 0
-  eip_allocation_ids = [aws_eip.main[count.index].allocation_id]
+  eip_allocation_ids = [local.nat_eip_allocation_ids[count.index]]
   name               = "${var.name}-${module.vpc.azs[count.index]}"
   ami_id             = data.aws_ami.main[0].id
   vpc_id             = module.vpc.vpc_id

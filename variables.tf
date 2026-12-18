@@ -268,6 +268,7 @@ variable "pelotech_nat" {
       snat_subnet_routes = optional(bool, true)
       extra_args         = optional(string, "")
     }), {})
+    eip_allocation_ids = optional(map(string))
   })
   default  = {}
   nullable = false
@@ -294,6 +295,23 @@ variable "pelotech_nat" {
   validation {
     condition     = !var.pelotech_nat.create_eip || var.existing_vpc == null
     error_message = "pelotech_nat.create_eip cannot be combined with existing_vpc: the EIP count is derived from the module-created VPC's availability zones."
+  }
+
+  validation {
+    condition = var.pelotech_nat.eip_allocation_ids == null ? true : (
+      var.pelotech_nat.enabled && !var.pelotech_nat.create_eip &&
+      length(var.pelotech_nat.eip_allocation_ids) == length(var.vpc.azs) &&
+      toset(keys(var.pelotech_nat.eip_allocation_ids)) == toset(var.vpc.azs)
+    )
+    error_message = "pelotech_nat.eip_allocation_ids requires enabled = true, create_eip = false, and one entry for each availability zone in a distinct vpc.azs list."
+  }
+
+  validation {
+    condition = var.pelotech_nat.eip_allocation_ids == null ? true : (
+      length(distinct(values(var.pelotech_nat.eip_allocation_ids))) == length(var.pelotech_nat.eip_allocation_ids) &&
+      alltrue([for id in values(var.pelotech_nat.eip_allocation_ids) : can(regex("^eipalloc-[0-9a-f]+$", id))])
+    )
+    error_message = "pelotech_nat.eip_allocation_ids must contain distinct Elastic IP allocation IDs."
   }
 }
 
